@@ -4,11 +4,10 @@ const MAX_X = 32, MAX_Y = 12, EASE = 0.08, COOLDOWN = 1000, BURST = 760, REPEAT 
 
 // Moves the heading towards the pointer and fires short glitch bursts.
 // Writes to the DOM directly so React never re-renders during animation.
+// Runs even with "reduce motion" on (client request: Windows with animations off showed nothing).
 export default function useHeroMotion(heroRef, trackRef) {
   useEffect(() => {
     const hero = heroRef.current, track = trackRef.current;
-    const reduce = matchMedia("(prefers-reduced-motion: reduce)");
-    const mouse = matchMedia("(hover: hover) and (pointer: fine)");
     const pos = { x: 0, y: 0 }, goal = { x: 0, y: 0 };
     let frame = 0, lastGlitch = -COOLDOWN, timer = 0, back = 0;
 
@@ -23,7 +22,6 @@ export default function useHeroMotion(heroRef, trackRef) {
     const run = () => { frame ||= requestAnimationFrame(tick); };
 
     const follow = (e) => {
-      if (reduce.matches) return;
       const box = hero.getBoundingClientRect();
       const nx = Math.max(-1, Math.min(1, ((e.clientX - box.left) / box.width) * 2 - 1));
       const ny = Math.max(-1, Math.min(1, ((e.clientY - box.top) / box.height) * 2 - 1));
@@ -36,7 +34,7 @@ export default function useHeroMotion(heroRef, trackRef) {
       goal.y = ny * MAX_Y;
       run();
     };
-    const move = (e) => { if (mouse.matches && e.pointerType !== "touch") follow(e); };
+    const move = (e) => { if (e.pointerType !== "touch") follow(e); };
     // Touch events (not pointer events) keep reporting while the page scrolls.
     const touch = (e) => { clearTimeout(back); follow(e.touches[0]); };
     const release = () => { clearTimeout(back); back = setTimeout(leave, 450); };
@@ -46,7 +44,7 @@ export default function useHeroMotion(heroRef, trackRef) {
     const mouseLeave = (e) => { if (e.pointerType !== "touch") leave(); };
     const glitch = (wait) => {
       const now = performance.now();
-      if (reduce.matches || now - lastGlitch < (typeof wait === "number" ? wait : COOLDOWN)) return;
+      if (now - lastGlitch < (typeof wait === "number" ? wait : COOLDOWN)) return;
       lastGlitch = now;
       hero.classList.add("glitching");
       timer = setTimeout(() => hero.classList.remove("glitching"), BURST);

@@ -232,6 +232,3 @@ html.modal-open { overflow: hidden; }
 :root[data-mode="dark"] .strip img { filter: invert(1) hue-rotate(180deg); mix-blend-mode: screen; }
 :root[data-mode="dark"] .announce { border-bottom: 1px solid var(--line); }
 
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition: none !important; }
-}

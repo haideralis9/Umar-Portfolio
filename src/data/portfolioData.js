@@ -1,0 +1,89 @@
+// ALL EDITABLE CONTENT LIVES HERE. Components never hard-code personal details.
+import coverLetter from "./coverLetter.js";
+import logo from "../assets/logo/umar-shabbir-logo.webp";
+import logoDark from "../assets/logo/umar-shabbir-logo-dark.webp";
+import heroPortrait from "../assets/images/hero-portrait.webp";
+import aboutPortrait from "../assets/images/about-portrait.webp";
+import alabbar from "../assets/companies/alabbar.webp";
+import wow from "../assets/companies/wow-cup-cafe.webp";
+import gloria from "../assets/companies/gloria-jeans.webp";
+
+export default {
+  // true: shows the "pending items" panel and unconfirmed company logos.
+  // Set to false before publishing to the public.
+  previewMode: true,
+
+  name: "Umar Shabbir",
+  title: "Head Barista",
+  announcement: "Welcome to My Portfolio.",
+
+  logo: { src: logo, darkSrc: logoDark, width: 226, height: 81 },
+  heroPortrait: { src: heroPortrait, width: 508, height: 785, alt: "Umar Shabbir, Head Barista, arms crossed in a brown apron" },
+
+  // Set a URL to activate a link.
+  social: { linkedin: "", instagram: "" },
+
+  // confirmed: true once you have confirmed the employment details.
+  // w / h = size in the 1900px-wide design.
+  companies: [
+    { name: "Alabbar Enterprises", logo: alabbar, w: 175, h: 30, confirmed: true },
+    { name: "WOW Cup Café", logo: wow, w: 98, h: 48, confirmed: true },
+    { name: "Gloria Jean’s Coffees", logo: gloria, w: 169, h: 36, confirmed: true },
+  ],
+
+  about: {
+    heading: "About Me",
+    photo: { src: aboutPortrait, width: 480, height: 606, alt: "Umar Shabbir preparing coffee at an espresso machine" },
+    // **double asterisks** = bold. Provisional until confirmed.
+    paragraphs: [
+      "Hi, I’m **Umar Shabbir**, a professional barista with over 8 years of experience in the coffee industry. Currently working as a Head Barista, I specialize in preparing speciality coffee and maintaining high standards of beverage quality and customer service.",
+      "I hold a professional Level 2 Barista Skills certification from City & Guilds of London Institute and am open to new Head Barista opportunities.",
+    ],
+    // Put PDFs in public/assets/documents/ then set e.g. "assets/documents/umar-shabbir-cv.pdf"
+    documents: [
+      { label: "Download CV", file: "" },
+      // "letter" opens a popup instead of downloading a file (text in coverLetter.js)
+      { label: "Cover Letter", letter: coverLetter },
+    ],
+  },
+
+  // A section appears (and its nav link activates) only when visible is true AND it has content.
+  services: {
+    visible: false,
+    heading: "Services",
+    // { name, description }
+    items: [],
+  },
+  experience: {
+    visible: false,
+    heading: "Experience",
+    // { company, logo, role, location, start, end, responsibilities: [], achievements: [], photos: [{src, alt, width, height}] }
+    items: [],
+  },
+  portfolio: {
+    visible: false,
+    heading: "Portfolio",
+    // { src, alt, caption, category, width, height } - your own photographs only
+    items: [],
+  },
+  certifications: {
+    visible: false,
+    heading: "Certifications",
+    // { name, institution, level, date, image, link }
+    items: [],
+  },
+  skills: {
+    visible: false,
+    heading: "Skills",
+    // { name, description, evidence }
+    items: [],
+  },
+  contact: {
+    visible: false,
+    heading: "Let’s work together.",
+    email: "", phone: "", whatsapp: "", location: "", availability: "", preferredLocations: "",
+    // URL of a real form service (e.g. a Formspree endpoint). The form stays hidden while empty.
+    formEndpoint: "",
+  },
+  footer: { visible: true, credit: { name: "Haider Ali", url: "https://www.linkedin.com/in/itshaiderali" } },
+};

@@ -11,7 +11,7 @@ import gloria from "../assets/companies/gloria-jeans.webp";
 export default {
   // true: shows the "pending items" panel and unconfirmed company logos.
   // Set to false before publishing to the public.
-  previewMode: true,
+  previewMode: false,
 
   name: "Umar Shabbir",
   title: "Head Barista",

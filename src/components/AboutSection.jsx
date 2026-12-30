@@ -28,7 +28,8 @@ export default function AboutSection() {
             d.letter ? (
               <button key={d.label} type="button" className="btn" aria-haspopup="dialog" onClick={() => setOpen(true)}>{d.label}<Icon letter /></button>
             ) : d.file ? (
-              <a key={d.label} className="btn" href={d.file} download>{d.label}<Icon /></a>
+              <a key={d.label} className="btn" href={d.file}
+                 {...(d.file.startsWith("http") ? { target: "_blank", rel: "noreferrer noopener" } : { download: true })}>{d.label}<Icon /></a>
             ) : (
               <button key={d.label} type="button" className="btn" aria-disabled="true" aria-describedby="docs-note">{d.label}<Icon /></button>
             )

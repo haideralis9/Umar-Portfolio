@@ -47,7 +47,7 @@ export default {
     ],
     // Put PDFs in public/assets/documents/ then set e.g. "assets/documents/umar-shabbir-cv.pdf"
     documents: [
-      { label: "Download CV", file: "" },
+      { label: "Download CV", file: "https://drive.google.com/uc?export=download&id=18cQwbDgdJ9qCZTlTd_hegVEWqXdUoq1D" },
       // "letter" opens a popup instead of downloading a file (text in coverLetter.js)
       { label: "Cover Letter", letter: coverLetter },
     ],

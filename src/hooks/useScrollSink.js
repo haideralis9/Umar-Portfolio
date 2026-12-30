@@ -7,11 +7,12 @@ const SPEED = 0.55; // how far the portrait sinks for each pixel scrolled
 export default function useScrollSink(heroRef) {
   useEffect(() => {
     const img = heroRef.current.querySelector(".portrait img");
-    const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+    // Runs even with "reduce motion" on (e.g. Windows animation effects off):
+    // the portrait only moves while the visitor is scrolling.
     let frame = 0;
     const update = () => {
       frame = 0;
-      const y = reduce.matches ? 0 : Math.min(Math.max(window.scrollY, 0) * SPEED, img.offsetHeight);
+      const y = Math.min(Math.max(window.scrollY, 0) * SPEED, img.offsetHeight);
       img.style.transform = `translate3d(0, ${y}px, 0)`;
     };
     const onScroll = () => { frame ||= requestAnimationFrame(update); };

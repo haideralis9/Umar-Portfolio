@@ -46,7 +46,11 @@ export default function Navbar() {
     live ? (
       <li key={id} data-nav={id}>
         <a className="navlink" href={id === "home" ? data.siteUrl : `#${id}`} aria-current={active === id ? "true" : undefined}
-           onClick={(e) => { setOpen(false); if (id !== "home") goTo(id)(e); }}>
+           onClick={(e) => {
+             setOpen(false);
+             // On the live site Home scrolls up slowly; anywhere else it opens the site.
+             if (id !== "home" || location.origin === new URL(data.siteUrl).origin) goTo(id)(e);
+           }}>
           {label}
         </a>
       </li>

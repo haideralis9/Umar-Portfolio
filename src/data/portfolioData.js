@@ -21,7 +21,13 @@ export default {
   heroPortrait: { src: heroPortrait, width: 508, height: 785, alt: "Umar Shabbir, Head Barista, arms crossed in a brown apron" },
 
   // Set a URL to activate a link.
-  social: { linkedin: "", instagram: "" },
+  social: {
+    linkedin: "https://www.linkedin.com/in/umarshabbirofficials",
+    instagram: "https://www.instagram.com/umarshabbirofficial/",
+  },
+
+  // Where the Home navigation link points.
+  siteUrl: "https://umar-portfolio-tau-dun.vercel.app/",
 
   // confirmed: true once you have confirmed the employment details.
   // w / h = size in the 1900px-wide design.

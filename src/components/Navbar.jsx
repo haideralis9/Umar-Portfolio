@@ -45,8 +45,8 @@ export default function Navbar() {
   const links = navItems.map(({ label, id, live }) =>
     live ? (
       <li key={id} data-nav={id}>
-        <a className="navlink" href={`#${id}`} aria-current={active === id ? "true" : undefined}
-           onClick={(e) => { setOpen(false); goTo(id)(e); }}>
+        <a className="navlink" href={id === "home" ? data.siteUrl : `#${id}`} aria-current={active === id ? "true" : undefined}
+           onClick={(e) => { setOpen(false); if (id !== "home") goTo(id)(e); }}>
           {label}
         </a>
       </li>

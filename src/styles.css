@@ -22,7 +22,7 @@ body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--m
 .theme-box { display: grid; place-items: center; align-self: stretch; width: 56px; border-left: 1px solid var(--hair); order: 2; cursor: pointer; color: var(--ink); transition: background-color .25s; }
 .theme-box:hover { background: var(--soft); }
 .theme-box:focus-visible { outline-offset: -4px; }
-.theme-icon { width: 24px; height: 24px; transition: transform .4s ease; }
+.theme-icon { width: 19px; height: 19px; transition: transform .4s ease; }
 .theme-box:hover .theme-icon { transform: rotate(25deg); }
 .burger { order: 3; width: 56px; align-self: stretch; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 5px; border-left: 1px solid var(--hair); cursor: pointer; }
 .burger span { width: 22px; height: 1.5px; background: var(--ink); }
@@ -169,24 +169,14 @@ a.navlink:hover::after, a.navlink[aria-current]::after { transform: scaleX(1); }
 /* ---------- desktop: the 1900px reference, scaled. --u = one reference pixel ---------- */
 @media (min-width: 1024px) {
   :root { --u: min(calc(100vw / 1900), 1.2px); --pad: max(0px, calc((100vw - 1900 * var(--u)) / 2)); }
-  .announce { height: calc(50 * var(--u)); padding: 0; font-size: max(12px, calc(24 * var(--u))); line-height: calc(46 * var(--u)); }
-  .header { height: calc(125 * var(--u)); padding: 0; display: block; }
-  .brand { position: absolute; left: calc(var(--pad) + 56 * var(--u)); top: calc(20 * var(--u)); }
-  .brand img { width: calc(226 * var(--u)); }
-  .nav-main, .nav-social { font-size: calc(24 * var(--u)); line-height: calc(36 * var(--u)); }
-  .nav-main ul { display: block; font-size: inherit; }
-  .nav-main li, .nav-social > * { position: absolute; top: calc(48 * var(--u)); }
-  [data-nav="home"] { left: calc(var(--pad) + 552 * var(--u)); }
-  [data-nav="about"] { left: calc(var(--pad) + 669 * var(--u)); }
-  [data-nav="services"] { left: calc(var(--pad) + 787 * var(--u)); }
-  [data-nav="portfolio"] { left: calc(var(--pad) + 964 * var(--u)); }
-  [data-nav="contact"] { left: calc(var(--pad) + 1140 * var(--u)); }
-  .nav-social { display: block; margin: 0; }
-  .nav-social > * { top: calc(46 * var(--u)); }
-  .nav-social > :first-child { left: calc(var(--pad) + 1425 * var(--u)); }
-  .nav-social > :last-child { left: calc(var(--pad) + 1601 * var(--u)); }
-  .theme-box { position: absolute; left: calc(var(--pad) + 1778 * var(--u)); right: 0; top: 0; bottom: 0; width: auto; }
-  .theme-icon { width: max(20px, calc(60 * var(--u))); height: auto; }
+  .announce { font-size: 14px; line-height: 20px; padding: 7px 12px; }
+  /* compact navigation at normal reading sizes */
+  .header { height: 68px; padding-left: 40px; }
+  .brand img { width: 140px; }
+  .nav-main { position: absolute; left: 50%; transform: translateX(-50%); margin: 0; }
+  .nav-main ul { gap: 32px; font-size: 14px; }
+  .nav-social { gap: 24px; font-size: 14px; margin-right: 24px; }
+  .theme-box { width: 64px; }
 
   .hero { --pw: calc(508 * var(--u)); --fs: calc(172 * var(--u)); height: calc(814 * var(--u)); }
   .portrait { left: calc(50% - 254 * var(--u)); transform: none; }

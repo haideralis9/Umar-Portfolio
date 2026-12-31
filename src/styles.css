@@ -125,6 +125,8 @@ a.navlink:hover::after, a.navlink[aria-current]::after { transform: scaleX(1); }
 
 /* ---------- experience and education dropdowns ---------- */
 .drop { max-width: 1136px; margin: 0 auto; padding: 0 20px 32px; font-family: "Space Grotesk", sans-serif; }
+.about { border-bottom: 1px solid var(--hair); }
+#experience { padding-top: 48px; }
 .drop:last-of-type { padding-bottom: 72px; }
 .drop summary { list-style: none; cursor: pointer; }
 .drop summary::-webkit-details-marker { display: none; }

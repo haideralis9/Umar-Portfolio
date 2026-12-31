@@ -65,7 +65,7 @@ export default {
   experience: {
     visible: true,
     heading: "Experience.",
-    open: true,
+    open: false,
     items: [
       { company: "Alabbar Enterprises & ANOTHER - Abu Dhabi, United Arab Emirates", dates: "Jan 2026 – Present", logo: alabbar,
         roles: [{ title: "Head Barista", type: "Full Time", summary: "Led and supervised barista team to ensure consistent service quality and efficiency...", details: [] }] },

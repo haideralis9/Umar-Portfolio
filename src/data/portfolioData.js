@@ -18,7 +18,7 @@ export default {
   announcement: "Welcome to My Portfolio.",
 
   logo: { src: logo, darkSrc: logoDark, width: 226, height: 81 },
-  heroPortrait: { src: heroPortrait, width: 508, height: 785, alt: "Umar Shabbir, Head Barista, arms crossed in a brown apron" },
+  heroPortrait: { src: heroPortrait, width: 609, height: 941, alt: "Umar Shabbir, Head Barista, arms crossed in a brown apron" },
 
   // Set a URL to activate a link.
   social: {

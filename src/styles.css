@@ -123,6 +123,46 @@ a.navlink:hover::after, a.navlink[aria-current]::after { transform: scaleX(1); }
 .preview-notes summary { padding: 8px 12px; cursor: pointer; }
 .preview-notes ul { margin: 0; padding: 0 12px 10px 28px; list-style: disc; max-height: 50vh; overflow: auto; }
 
+/* ---------- experience and education dropdowns ---------- */
+.drop { max-width: 1136px; margin: 0 auto; padding: 0 20px 32px; font-family: "Space Grotesk", sans-serif; }
+.drop:last-of-type { padding-bottom: 72px; }
+.drop summary { list-style: none; cursor: pointer; }
+.drop summary::-webkit-details-marker { display: none; }
+.drop > details > summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-bottom: 8px; border-bottom: 3px solid var(--ink); }
+.drop h2 { margin: 0; font-size: 30px; font-weight: 500; }
+.drop > details > summary svg { flex: none; transition: transform .3s ease; }
+.drop > details[open] > summary svg { transform: rotate(180deg); }
+.drop details[open] > .drop-body, .more[open] > :not(summary) { animation: drop-in .35s ease; }
+.drop-body { background: var(--bg); }
+@keyframes drop-in { from { opacity: 0; transform: translateY(-8px); } }
+.jobs, .timeline { list-style: none; margin: 0; padding: 0; }
+.job { position: relative; padding: 24px 0 32px; border-bottom: 1px solid var(--hair); }
+.job:last-child { border-bottom: 0; }
+.drop h3, .drop h4, .drop p { margin: 0; font-size: 16px; font-weight: 400; line-height: 1.5; }
+.drop .muted, .drop .sep + .muted { color: var(--ink-2); opacity: .85; }
+.drop .sep { color: var(--ink); }
+.drop p.summary { margin-top: 20px; }
+.job-logo { display: block; width: auto; height: auto; max-width: 120px; max-height: 40px; margin-bottom: 12px; }
+.timeline { margin-top: 12px; }
+.timeline li { position: relative; padding: 0 0 28px 32px; }
+.timeline li:last-child { padding-bottom: 0; }
+.timeline li::before { content: ""; position: absolute; left: 0; top: 5px; width: 14px; height: 14px; border-radius: 50%; background: var(--ink); z-index: 1; }
+.timeline li:not(:last-child)::after { content: ""; position: absolute; left: 6px; top: 12px; bottom: -12px; width: 2px; background: var(--ink); }
+.more { margin-top: 16px; }
+.more-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 4px 16px; border: 2px solid var(--ink); border-radius: 4px; font-size: 14px; transition: background-color .25s, color .25s; }
+.more-btn:hover { background: var(--ink); color: var(--bg); }
+.more .when-open, .more[open] .when-closed { display: none; }
+.more[open] .when-open { display: inline; }
+.more > p, .more > div { margin-top: 14px; }
+.more ul { margin: 8px 0 0; padding-left: 20px; line-height: 1.6; }
+:root[data-mode="dark"] .job-logo { filter: invert(1) hue-rotate(180deg); mix-blend-mode: screen; }
+@media (min-width: 768px) {
+  .drop h2 { font-size: 36px; }
+  .drop h3, .drop h4, .drop p { font-size: 18px; }
+  .job-logo { position: absolute; top: 28px; right: 0; max-width: 150px; max-height: 50px; margin: 0; }
+  .job:has(.job-logo) > h3, .job:has(.job-logo) > p { padding-right: 180px; }
+}
+
 /* ---------- future sections ---------- */
 .block { padding: 72px clamp(20px, 6vw, 174px); border-top: 1px solid var(--line); }
 .block h2 { margin: 0 0 40px; font-size: clamp(32px, 4vw, 75px); font-weight: 700; text-transform: uppercase; }

@@ -60,11 +60,35 @@ export default {
     // { name, description }
     items: [],
   },
+  // Dropdown sections shown after About Me.
+  // details: the text behind "Read More", one string per bullet point. Empty = "coming soon" note.
   experience: {
-    visible: false,
-    heading: "Experience",
-    // { company, logo, role, location, start, end, responsibilities: [], achievements: [], photos: [{src, alt, width, height}] }
-    items: [],
+    visible: true,
+    heading: "Experience.",
+    open: true,
+    items: [
+      { company: "Alabbar Enterprises & ANOTHER - Abu Dhabi, United Arab Emirates", dates: "Jan 2026 – Present", logo: alabbar,
+        roles: [{ title: "Head Barista", type: "Full Time", summary: "Led and supervised barista team to ensure consistent service quality and efficiency...", details: [] }] },
+      { company: "Wow Cup Café - Dubai, United Arab Emirates", dates: "Dec 2021 – Nov 2025", logo: wow,
+        roles: [{ title: "Senior Barista", type: "Full Time", summary: "Welcomed and assisted customers with a friendly and positive attitude...", details: [] }] },
+      { company: "Gloria Jeans Coffees - Pakistan", dates: "Nov 2018 – Nov 2021", logo: gloria,
+        roles: [
+          { title: "Shift Manager Cum Barista", type: "Full Time", dates: "Dec 2019 - Nov 2021", summary: "Greet customers warmly and ensure a positive, welcoming experience...", details: [] },
+          { title: "Barista", type: "Full Time", dates: "Nov 2018 - Nov 2019", summary: "Opened and closed the coffee shop, ensuring all daily operations ran smoothly...", details: [] },
+        ] },
+      { company: "Red Lounge - Pakistan", dates: "July 2018 – Sep 2018",
+        roles: [{ title: "Barista Internship", type: "Full Time", summary: "Greeted and assisted customers to ensure a friendly and positive café experience...", details: [] }] },
+    ],
+  },
+  education: {
+    visible: true,
+    heading: "Education.",
+    open: false,
+    items: [
+      { title: "Level 2 Barista Skills Certification", school: "City & Guilds of London Institute" },
+      { title: "Food and Health", school: "Stanford University" },
+      { title: "Food & Beverage Management", school: "Università Bocconi" },
+    ],
   },
   portfolio: {
     visible: false,

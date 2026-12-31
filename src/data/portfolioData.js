@@ -68,7 +68,12 @@ export default {
     open: false,
     items: [
       { company: "Alabbar Enterprises & ANOTHER - Abu Dhabi, United Arab Emirates", dates: "Jan 2026 – Present", logo: alabbar,
-        roles: [{ title: "Head Barista", type: "Full Time", summary: "Led and supervised barista team to ensure consistent service quality and efficiency...", details: [] }] },
+        roles: [{ title: "Head Barista", type: "Full Time", summary: "Led and supervised barista team to ensure consistent service quality and efficiency...", details: [
+          "Maintained coffee standards through quality control and presentation excellence.",
+          "Trained and developed staff on coffee expertise, service skills, and brand standards.",
+          "Managed inventory and stock levels to reduce waste and ensure smooth operations.",
+          "Enhanced customer satisfaction by delivering personalized service and resolving issues proactively.",
+        ] }] },
       { company: "Wow Cup Café - Dubai, United Arab Emirates", dates: "Dec 2021 – Nov 2025", logo: wow,
         roles: [{ title: "Senior Barista", type: "Full Time", summary: "Welcomed and assisted customers with a friendly and positive attitude...", details: [] }] },
       { company: "Gloria Jeans Coffees - Pakistan", dates: "Nov 2018 – Nov 2021", logo: gloria,

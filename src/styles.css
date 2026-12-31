@@ -156,7 +156,8 @@ a.navlink:hover::after, a.navlink[aria-current]::after { transform: scaleX(1); }
 .more .when-open, .more[open] .when-closed { display: none; }
 .more[open] .when-open { display: inline; }
 .more > p, .more > div { margin-top: 14px; }
-.more ul { margin: 8px 0 0; padding-left: 20px; line-height: 1.6; }
+.more ul { margin: 8px 0 0; padding-left: 20px; line-height: 1.6; list-style: disc; }
+.more li + li { margin-top: 6px; }
 :root[data-mode="dark"] .job-logo { filter: invert(1) hue-rotate(180deg); mix-blend-mode: screen; }
 @media (min-width: 768px) {
   .drop h2 { font-size: 36px; }

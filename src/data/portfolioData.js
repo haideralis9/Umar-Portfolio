@@ -112,6 +112,8 @@ export default {
         ] }] },
     ],
   },
+  // To show a certificate: import its image at the top of this file, then add
+  // certificate: thatImage and date: "Month Year" to the matching entry below.
   education: {
     visible: true,
     heading: "Education.",

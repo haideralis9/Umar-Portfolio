@@ -1,3 +1,6 @@
+import certBarista from "../assets/certificates/city-guilds-barista.webp";
+import certStanford from "../assets/certificates/stanford-food-health.webp";
+import certBocconi from "../assets/certificates/bocconi-food-beverage.webp";
 // ALL EDITABLE CONTENT LIVES HERE. Components never hard-code personal details.
 import coverLetter from "./coverLetter.js";
 import logo from "../assets/logo/umar-shabbir-logo.webp";
@@ -119,9 +122,9 @@ export default {
     heading: "Education.",
     open: false,
     items: [
-      { title: "Level 2 Barista Skills Certification", school: "City & Guilds of London Institute" },
-      { title: "Food and Health", school: "Stanford University" },
-      { title: "Food & Beverage Management", school: "Università Bocconi" },
+      { title: "Level 2 Award in Barista Skills", school: "City & Guilds of London Institute", date: "3 September 2018", certificate: certBarista },
+      { title: "Introduction to Food and Health", school: "Stanford University (Coursera)", date: "7 March 2024", certificate: certStanford },
+      { title: "Food & Beverage Management", school: "Università Bocconi (Coursera)", date: "7 March 2024", certificate: certBocconi },
     ],
   },
   portfolio: {
